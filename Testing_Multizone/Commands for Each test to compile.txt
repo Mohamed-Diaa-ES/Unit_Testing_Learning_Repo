@@ -1,0 +1,2 @@
+//Compiling the lcd Test
+gcc -I src -I src/MCAL/DIO -I src/HAL/LCD -I test/unity -I test/cmock/src -I test/mocks -D TEST     test/unity/unity.c     test/cmock/src/cmock.c     test/mocks/MockDIO_Interface.c     test/mocks/Mockmockable_delays.c     src/HAL/LCD/LCD_Program.c     test/test_LCD.c     -o TEST_RUNNERS/test_runner_LCD
