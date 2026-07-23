@@ -1,0 +1,35 @@
+Review Point on US-01-52 — [T-ECU] Implement DIO & EXTI for Actuators & Buttons (MCAL) : 
+========================================================================================
+1- move the DIO&EXTI to MCAL Folder and remove the driver folder
+2- add the Macro.h file in LIB Folder and Use it in your Code
+3- remove the Macrofunction from your Drivers 
+4- in Memory map file we add the register only by this way 
+    ex : #define <RegName>_Reg  (*(volatile uint8_t *)(Noaddr))
+5- in DIO Private file we add the 
+    - Pin Number in Enum DIO_PinNo_t 
+        ex: typedef enum {Pin0,Pin1}DIO_PinNo_t;
+    - Group Name in Enum DIO_Port_t
+    - Direction State in Enum DIO_Dir_t
+    - OutputValueState in Enum DIO_State_t 
+    - remove the MacroFunction 
+6- in DIO Config Must Empty 
+7- in DIO Interface file 
+    - we need include all header 
+        Macro.h from LIB (SET)
+        MemoryMap 
+        Private 
+        Config 
+    - remove the DIO_Dir_t & DIO_State_t & DIO_Port_t
+8- in DIO Program file 
+        1- remove the Array because it's take alot of from memory 
+        2- Use the if Statement and Switch case 
+        3- you can add helper function to not dublicate the Memory 
+9- in EXTI Driver 
+    - the Same Past Points 
+    - the Magic Number in program 
+    - add the Interrupt Name in Enum  
+
+================================================================
+ mainor : 
+    add Gestell in Doxygen 
+    edite the Year 
