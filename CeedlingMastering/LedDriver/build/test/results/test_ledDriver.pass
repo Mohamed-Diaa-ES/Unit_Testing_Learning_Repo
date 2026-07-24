@@ -5,15 +5,23 @@
   :basename: test_ledDriver.c
 :successes:
 - :test: test_LedCreate_Should_Make_register_eq_zero
-  :line: 14
+  :line: 15
+  :message: ''
+  :unity_test_time: 0
+- :test: test_LedTurnOn_should_Set_One_Bit_eq_1
+  :line: 20
+  :message: ''
+  :unity_test_time: 0
+- :test: test_LedTurnOff_should_Set_One_Bit_eq_1
+  :line: 26
   :message: ''
   :unity_test_time: 0
 :failures: []
 :ignores: []
 :counts:
-  :total: 1
-  :passed: 1
+  :total: 3
+  :passed: 3
   :failed: 0
   :ignored: 0
 :stdout: []
-:time: 0.05380579999996371
+:time: 0.05782160000035219

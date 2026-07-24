@@ -15,6 +15,8 @@ char* GlobalOrderError;
 extern void setUp(void);
 extern void tearDown(void);
 extern void test_LedCreate_Should_Make_register_eq_zero();
+extern void test_LedTurnOn_should_Set_One_Bit_eq_1();
+extern void test_LedTurnOff_should_Set_One_Bit_eq_1();
 
 
 /*=======Mock Management=====*/
@@ -88,13 +90,19 @@ static void run_test(UnityTestFunction func, const char* name, UNITY_LINE_TYPE l
       UNITY_PRINT_EOL();
       UnityPrint("  test_LedCreate_Should_Make_register_eq_zero");
       UNITY_PRINT_EOL();
+      UnityPrint("  test_LedTurnOn_should_Set_One_Bit_eq_1");
+      UNITY_PRINT_EOL();
+      UnityPrint("  test_LedTurnOff_should_Set_One_Bit_eq_1");
+      UNITY_PRINT_EOL();
       return 0;
     }
     return parse_status;
   }
 #endif
   UnityBegin("test_ledDriver.c");
-  run_test(test_LedCreate_Should_Make_register_eq_zero, "test_LedCreate_Should_Make_register_eq_zero", 14);
+  run_test(test_LedCreate_Should_Make_register_eq_zero, "test_LedCreate_Should_Make_register_eq_zero", 15);
+  run_test(test_LedTurnOn_should_Set_One_Bit_eq_1, "test_LedTurnOn_should_Set_One_Bit_eq_1", 20);
+  run_test(test_LedTurnOff_should_Set_One_Bit_eq_1, "test_LedTurnOff_should_Set_One_Bit_eq_1", 26);
 
   return UNITY_END();
 }
