@@ -1,0 +1,8 @@
+The led dirver should Control  16 on-off Leds
+The driver can turn on or off any individual Led 
+The dirver can turn all the leds on or off with a single call 
+The User can get the status of the ked at any time 
+at initialization the leds will be all high we need to turn off all of them 
+the leds are connected on 16 bit system
+1 means on and 0 means off 
+least significant bit corresponds to led 1 and most is for led 16 -> check out of bound 
