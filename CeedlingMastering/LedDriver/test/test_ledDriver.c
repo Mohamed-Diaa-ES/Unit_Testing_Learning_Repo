@@ -1,7 +1,6 @@
 #include "unity.h"
 #include "../src/Led_Interface.h"
 #include <stdint.h>
-TEST_SOURCE_FILE("Led_Program.c");
 uint16_t Virtual_Leds;
 
 void setUp()
