@@ -112,7 +112,7 @@
 # Ceedling do the work for you!
 :files:
   :test: []
-  :source: []
+  :source: [src/Led_Program.c,src/Led_Interface.h]
 
 # Compilation symbols to be injected into builds
 # See documentation for advanced options:
