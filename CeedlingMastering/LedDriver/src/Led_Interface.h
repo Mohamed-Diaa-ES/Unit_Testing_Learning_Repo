@@ -1,14 +1,9 @@
 #include <stdint.h>
 
-void LedDriver_Create(uint16_t*Address);
-void LedDriver_Destroy(void);
-void LedDriver_TurnOn(int LedNum);
-void  LedDriver_TurnOff(int LedNum);
-void LedDriver_TurnAllOn();
-void LedDriver_TurnAllOff();
-uint8_t LedDriver_IsOn(int LedNum);
-uint8_t LedDriver_IsOff(int LedNum);
-#define convertLedNumberToBit(Lednumber)   (1<<(Lednumber-1))
-
-#define ALL_Leds_On     ~0
-#define ALL_LEDS_OFF    0
+void LedDriver_Create(uint16_t *Led);
+void LedDriver_SetOn(uint8_t LedNum);
+void LedDriver_SetOff(uint8_t LedNum);
+void LedDriver_AllOn();
+void LedDriver_AllOff();
+uint8_t LedDriver_IsOn(uint8_t ledNum);
+uint8_t LedDriver_Isoff(uint8_t ledNum);

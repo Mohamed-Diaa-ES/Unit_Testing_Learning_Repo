@@ -1,54 +1,32 @@
 #include "Led_Interface.h"
 
-static uint16_t *LedAddress;
-static uint16_t LedsImage;
-
-static void updateHardware()
+uint16_t *LedReg;
+void LedDriver_Create(uint16_t *Led)
 {
-    *LedAddress = LedsImage;
+    LedReg = Led;
+    *LedReg = 0;
 }
-void LedDriver_Create(uint16_t *Address)
+void LedDriver_SetOn(uint8_t LedNum)
 {
-    LedAddress = Address;
-    LedsImage = ALL_LEDS_OFF;
-    updateHardware();
+    *LedReg |= 1 << (LedNum - 1);
 }
-void LedDriver_Destroy(void)
+void LedDriver_SetOff(uint8_t LedNum)
 {
+    *LedReg &= ~(1 << (LedNum - 1));
 }
-void LedDriver_TurnOn(int LedNum)
+void LedDriver_AllOn()
 {
-    if (LedNum < 1 || LedNum > 16)
-        return;
-    LedsImage |= convertLedNumberToBit(LedNum);
-    updateHardware();
+    *LedReg = ~0;
 }
-void LedDriver_TurnOff(int LedNum)
+void LedDriver_AllOff()
 {
-    if (LedNum < 1 || LedNum > 16)
-        return;
-    LedsImage &= ~(convertLedNumberToBit(LedNum));
-    updateHardware();
+    *LedReg=0;
 }
-void LedDriver_TurnAllOn()
+uint8_t LedDriver_IsOn(uint8_t ledNum)
 {
-    LedsImage = ALL_Leds_On;
-    updateHardware();
+    return *LedReg>>(ledNum-1)&1;
 }
-void LedDriver_TurnAllOff()
+uint8_t LedDriver_Isoff(uint8_t ledNum)
 {
-    LedsImage = ALL_LEDS_OFF;
-    updateHardware();
-}
-
-uint8_t LedDriver_IsOn(int LedNum)
-{
-    if (LedNum < 1 || LedNum > 16)
-        return 0;
-    return ((LedsImage) >> (LedNum - 1)) & 1;
-}
-uint8_t LedDriver_IsOff(int LedNum)
-{
-
-    return !LedDriver_IsOn(LedNum);
+    return !(*LedReg>>(ledNum-1)&1);
 }
