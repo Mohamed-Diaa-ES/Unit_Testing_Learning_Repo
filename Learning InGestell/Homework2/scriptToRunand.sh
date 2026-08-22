@@ -1,5 +1,5 @@
 #!/bin/bash
 
-gcc Train_EmergencyBrake.c -o RunMe.exe
+gcc src/Train_EmergencyBrake.c -o RunMe.exe
 
 ./RunMe.exe
