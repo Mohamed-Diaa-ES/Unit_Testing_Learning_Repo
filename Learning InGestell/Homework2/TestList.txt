@@ -1,6 +1,7 @@
 should call the init functions of the traction and braking hardware 
 
-if no emergency sensor  is active the release function should command
+if no emergency sensor  is active the
+ release function should command
  -  the brake hardware to disengage 
  -  the tranction to be enabled
  -  it should be ignored when the module is not initialized
