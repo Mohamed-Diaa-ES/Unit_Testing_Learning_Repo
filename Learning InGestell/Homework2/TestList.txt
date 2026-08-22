@@ -5,3 +5,12 @@ if no emergency sensor  is active the release function should command
  -  the tranction to be enabled
  -  it should be ignored when the module is not initialized
 
+Req 4.1: Once the emergency brake
+ has been triggered by any sensor, 
+ calling Train_EmergencyBrake_Release()
+ shall have no effect as long as the sensor is still active.
+
+Req 4.2: Even after the emergency sensor is cleared 
+(e.g., button is pulled back out), the brakes shall
+ remain engaged until an explicit Train_EmergencyBrake_ResetSystem()
+  command is issued by the driver.

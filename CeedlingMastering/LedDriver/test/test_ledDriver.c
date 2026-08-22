@@ -87,3 +87,8 @@ void test_LedDriver_IsOff_Should_ReturnIfstateIsOffOrNot()
     TEST_ASSERT_EQUAL_HEX16(1, state2);
 
 }
+
+void test_BoundaryConditions_ShouldPreventViolations()
+{
+    
+}
