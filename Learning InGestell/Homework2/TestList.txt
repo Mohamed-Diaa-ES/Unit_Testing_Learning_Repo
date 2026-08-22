@@ -5,6 +5,18 @@ if no emergency sensor  is active the
  -  the brake hardware to disengage 
  -  the tranction to be enabled
  -  it should be ignored when the module is not initialized
+Phase 3: Triggering the Emergency
+Now we handle the actual emergency inputs (e.g., 
+passenger pull-cord, overspeed sensor, or dead-man's switch).
+
+Req 3.1: If the Passenger Emergency Button is pressed,
+ the system shall immediately command the brake hardware to engage.
+
+Req 3.2: If the Passenger Emergency Button is pressed, 
+the system shall immediately command the traction motor to disable.
+
+Req 3.3: If the Train Overspeed sensor triggers, 
+the system shall engage the brakes and disable traction.
 
 Req 4.1: Once the emergency brake
  has been triggered by any sensor, 
