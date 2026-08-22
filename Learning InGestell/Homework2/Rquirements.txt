@@ -1,0 +1,23 @@
+The rquirements: 
+1 - The system should be able to initialize the hardware used in the 
+    Emergency Braking systems. 
+2 -Release() is called, and no emergency sensors are active, 
+    it shall command the brake hardware to disengage. 
+    it shall command the traction motor to enable.
+The release command shall be ignored (brakes remain engaged) 
+if the module has not been initialized first.
+
+Phase 4: The Reset Latch
+Safety systems
+ usually latch. You can't just release the
+  button and keep driving.
+
+Req 4.1: Once the emergency brake
+ has been triggered by any sensor, 
+ calling Train_EmergencyBrake_Release()
+ shall have no effect as long as the sensor is still active.
+
+Req 4.2: Even after the emergency sensor is cleared 
+(e.g., button is pulled back out), the brakes shall
+ remain engaged until an explicit Train_EmergencyBrake_ResetSystem()
+  command is issued by the driver.
