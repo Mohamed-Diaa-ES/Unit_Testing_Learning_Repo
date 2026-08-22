@@ -1,7 +1,9 @@
 #include "../Unity/unity.h"
 #include "../Src/Train_EmergencyBrake_Interface.h"
+#include "../Src/EmergencySensors/EmergencySensors.h"
 #include "FakeHardwareBrake/FakeBrakeHardware.h"
 #include "FakeTractionHardware/FakeTractionHardware.h"
+#include "FakeEmergencySensors/FakeEmergencySensors.h"
 #include <stdio.h>
 #include <string.h>
 /**========================START-TESTING THE FAKES================================= */
@@ -9,6 +11,7 @@
 void setUp()
 {
     FakeTractionHardware_Reset();
+    FakeEmergencyHardware_Reset();
     FakeBreakHardware_Reset();
     temporaryReset();
 }
@@ -55,6 +58,18 @@ void test_FakeBreakHardware_Reset_shouldResetToZero()
 
     TEST_ASSERT_EQUAL_UINT8(0, FakeBreakHardware_GetCountOfEnableCalls());
 }
+void test_FakeEmergencyHardware_Reset_shouldResetToZero()
+{
+
+    TEST_ASSERT_EQUAL_UINT8(0, EmergencySensors_IsPassengerButtonPressed());
+    TEST_ASSERT_EQUAL_UINT8(0, EmergencySensors_IsOverspeedDetected());
+}
+void test_FakeEmergencyHardware_Reset_shouldResetToZero()
+{
+
+    TEST_ASSERT_EQUAL_UINT8(0, EmergencySensors_IsPassengerButtonPressed());
+    TEST_ASSERT_EQUAL_UINT8(0, EmergencySensors_IsOverspeedDetected());
+}
 
 /**========================END-TESTING THE FAKES================================= */
 
@@ -93,6 +108,22 @@ void test_Train_EmergencyBreak_GetState_ShouldReturnRELEASEDStateAtInitAndReleas
     BrakeState_t CurrentState = Train_EmergencyBreak_GetState();
     TEST_ASSERT_EQUAL_UINT8(BRAKE_STATE_RELEASED, CurrentState);
 }
+void test_Train_EmergencyBreak_GetState_ShouldTractionEnable()
+{
+    Train_EmergencyBrake_Init();
+    Train_EmergencyBrake_Release();
+    
+    TEST_ASSERT_EQUAL_UINT8(1,FakeTractionHardware_GetCountOfEnableCalls());
+    
+}
+void test_Train_EmergencyBreak_GetState_ShouldBrakeEnable()
+{
+    Train_EmergencyBrake_Init();
+    Train_EmergencyBrake_Release();
+    
+    TEST_ASSERT_EQUAL_UINT8(1,FakeBreakHardware_GetCountOfDisableCalls());
+    
+}
 void test_Train_EmergencyBreak_Release_ShouldBeIgnoredWhenNotInit()
 {
     Train_EmergencyBrake_Release();
@@ -100,6 +131,7 @@ void test_Train_EmergencyBreak_Release_ShouldBeIgnoredWhenNotInit()
     BrakeState_t CurrentState = Train_EmergencyBreak_GetState();
     TEST_ASSERT_EQUAL_UINT8(BRAKE_STATE_UNINITIALIZED, CurrentState);
 }
+
 void test_Train_EmergencyBreak_Release_ShouldChangeStateToRelaeasedAtInit()
 {
     Train_EmergencyBrake_Init();
@@ -108,22 +140,7 @@ void test_Train_EmergencyBreak_Release_ShouldChangeStateToRelaeasedAtInit()
     BrakeState_t CurrentState = Train_EmergencyBreak_GetState();
     TEST_ASSERT_EQUAL_UINT8(BRAKE_STATE_RELEASED, CurrentState);
 }
-void test_Train_EmergencyBreak_GetState_ShouldTractionEnable()
-{
-    Train_EmergencyBrake_Init();
-    Train_EmergencyBrake_Release();
 
-    TEST_ASSERT_EQUAL_UINT8(1,FakeTractionHardware_GetCountOfEnableCalls());
-
-}
-void test_Train_EmergencyBreak_GetState_ShouldBrakeEnable()
-{
-    Train_EmergencyBrake_Init();
-    Train_EmergencyBrake_Release();
-
-    TEST_ASSERT_EQUAL_UINT8(1,FakeBreakHardware_GetCountOfDisableCalls());
-
-}
 //else emergency sensors are active
 //should return and does not change any thing
 
@@ -165,6 +182,7 @@ int main()
     RUN_TEST(test_Train_EmergencyBreak_GetState_ShouldTractionEnable);
     RUN_TEST(test_Train_EmergencyBreak_GetState_ShouldBrakeEnable);
 
+    RUN_TEST(test_FakeEmergencyHardware_Reset_shouldResetToZero);
 
     
 UnityEnd();

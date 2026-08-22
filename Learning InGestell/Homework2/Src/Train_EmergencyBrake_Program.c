@@ -1,7 +1,7 @@
 #include "Train_EmergencyBrake_Interface.h"
 #include "BrakeHardware/BrakeHardware.h"
 #include "TractionHardware/TractionHardware.h"
-#include "EmergencySensors.h"
+#include "EmergencySensors/EmergencySensors.h"
 static BrakeState_t CurrentState = BRAKE_STATE_UNINITIALIZED;
 
 void temporaryReset()

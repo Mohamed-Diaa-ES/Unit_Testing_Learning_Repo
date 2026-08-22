@@ -4,7 +4,10 @@
 #include <stdint.h>
 
 void FakeEmergencyHardware_Reset();
-uint8_t FakeEmergencyHardware_returnFalse();
-uint8_t FakeEmergencyHardware_returntrue();
+void FakeEmergencyHardware_SetStatePressed();
+void FakeEmergencyHardware_SetStateNotPressed();
+void FakeEmergencyHardware_SetStateSpeedHigh();
+
+void FakeEmergencyHardware_SetStateNotSpeedLow();
 
 #endif
